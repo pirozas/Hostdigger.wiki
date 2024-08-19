@@ -142,7 +142,7 @@ These formats allow users to customize their scans according to the types of tar
 
 ---
 
-For any questions or support,reach out via Telegram: [pirozas](https://t.me/pirozas).
+For any questions or support,reach out via Telegram: [pirozas](https://t.me/pirozas)
 
 ---
 
