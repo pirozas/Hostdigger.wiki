@@ -2,6 +2,8 @@
 
 **Hostdigger** is a universal and powerful tool for scanning and discovering network hosts across the globe. Whether you are looking to find bughosts for free internet access, bypass ISP firewalls, or perform security assessments, Hostdigger offers a comprehensive set of features and flexible input options to cater to your needs.
 
+
+
 ### Key Features
 
 #### **Ping Scan**
@@ -17,9 +19,9 @@
   
   - **CIDR Input**:
     ```sh
-    hostdigger ping -c [192.168.1.0/24](http://192.168.1.0/24)
+    hostdigger ping -c 192.168.1.0/24
     ```
-    - *Description*: Pings all IP addresses within the CIDR range `[192.168.1.0/24](http://192.168.1.0/24)` to check their status.
+    - *Description*: Pings all IP addresses within the CIDR range `192.168.1.0/24` to check their status.
 
 #### **TLS Scan**
 - **Purpose**: Identify and verify TLS/SSL certificates on designated ports to ensure secure communication.
@@ -34,9 +36,9 @@
   
   - **CIDR Input**:
     ```sh
-    hostdigger tls -c [192.168.1.0/24](http://192.168.1.0/24) -p 443
+    hostdigger tls -c 192.168.1.0/24 -p 443
     ```
-    - *Description*: Scans all IP addresses within the CIDR range `[192.168.1.0/24](http://192.168.1.0/24)` on port 443 for TLS certificates.
+    - *Description*: Scans all IP addresses within the CIDR range `192.168.1.0/24` on port 443 for TLS certificates.
 
 #### **SNI Scan**
 - **Purpose**: Extract Server Name Indication (SNI) from TLS handshakes to reveal hostnames associated with IP addresses.
@@ -65,28 +67,28 @@
   - **With Custom Payload**:
     - **File Input**:
       ```sh
-      hostdigger ssh -f targets.txt -s [ssh.example.com](http://ssh.example.com/) -d "custom_payload"
+      hostdigger ssh -f targets.txt -s ssh.example.com -d "custom_payload"
       ```
-      - *Description*: Tests SSH services on hosts listed in `targets.txt` using `[ssh.example.com](http://ssh.example.com/)` as the server for sending requests, with the provided `custom_payload`.
+      - *Description*: Tests SSH services on hosts listed in `targets.txt` using `ssh.example.com` as the server for sending requests, with the provided `custom_payload`.
     
     - **CIDR Input**:
       ```sh
-      hostdigger ssh -c [192.168.1.0/24](http://192.168.1.0/24) -s [ssh.example.com](http://ssh.example.com/) -d "custom_payload"
+      hostdigger ssh -c 192.168.1.0/24 -s ssh.example.com -d "custom_payload"
       ```
-      - *Description*: Scans all IP addresses within the CIDR range `[192.168.1.0/24](http://192.168.1.0/24)` for SSH services, using `[ssh.example.com](http://ssh.example.com/)` as the server and applying the `custom_payload`.
+      - *Description*: Scans all IP addresses within the CIDR range `192.168.1.0/24` for SSH services, using `ssh.example.com` as the server and applying the `custom_payload`.
   
   - **Without Custom Payload**:
     - **File Input**:
       ```sh
-      hostdigger ssh -f targets.txt -s [ssh.example.com](http://ssh.example.com/)
+      hostdigger ssh -f targets.txt -s ssh.example.com
       ```
-      - *Description*: Tests SSH services on hosts listed in `targets.txt` using `[ssh.example.com](http://ssh.example.com/)` as the server, with the inbuilt default payload.
+      - *Description*: Tests SSH services on hosts listed in `targets.txt` using `ssh.example.com` as the server, with the inbuilt default payload.
     
     - **CIDR Input**:
       ```sh
-      hostdigger ssh -c [192.168.1.0/24](http://192.168.1.0/24) -s [ssh.example.com](http://ssh.example.com/)
+      hostdigger ssh -c 192.168.1.0/24 -s ssh.example.com
       ```
-      - *Description*: Scans all IP addresses within the CIDR range `[192.168.1.0/24](http://192.168.1.0/24)` for SSH services, using `[ssh.example.com](http://ssh.example.com/)` as the server with the inbuilt default payload.
+      - *Description*: Scans all IP addresses within the CIDR range `192.168.1.0/24` for SSH services, using `ssh.example.com` as the server with the inbuilt default payload.
   
   **Note**: The payload option is optional. If you don’t add a payload, the inbuilt default payload will be used automatically.
 
@@ -107,9 +109,9 @@
   
   - **CIDR Input**:
     ```sh
-    hostdigger probe -c [192.168.1.0/24](http://192.168.1.0/24) -p 80
+    hostdigger probe -c 192.168.1.0/24 -p 80
     ```
-    - *Description*: Sends standard probes to port 80 on all IP addresses within the CIDR range `[192.168.1.0/24](http://192.168.1.0/24)` to identify active services.
+    - *Description*: Sends standard probes to port 80 on all IP addresses within the CIDR range `192.168.1.0/24` to identify active services.
 
 #### **Sweep Scan**
 - **Purpose**: Perform a series of HTTP/HTTPS requests to detect services behind CDNs and proxies.
@@ -130,29 +132,30 @@
 Hostdigger supports various input file formats, including lists of domains, CIDR blocks, or a combination of both. Below are examples of acceptable formats:
 
 - **Domains Only**:
-  ```plaintext
-  [example.com](http://example.com/)
-  [testsite.org](http://testsite.org/)
-  [example.net](http://example.net/)
+  ```
+  example.com
+  testsite.org
+  example.net
   ```
 - **CIDRs Only**:
-  ```plaintext
-  [192.168.1.0/24](http://192.168.1.0/24)
-  [10.0.0.0/8](http://10.0.0.0/8)
-  [162.159.129.0](http://162.159.129.0/)-[162.159.129.255](http://162.159.129.255/)
+  ```
+  192.168.1.0/24
+  10.0.0.0/8
+  162.159.129.0-162.159.129.255
   ```
 - **Mixed (Domains and CIDRs)**:
-  ```plaintext
-  [example.com](http://example.com/)
-  [192.168.1.0/24](http://192.168.1.0/24)
-  [testsite.org](http://testsite.org/)
-  [162.159.129.0](http://162.159.129.0/)-[162.159.129.255](http://162.159.129.255/)
+  ```
+  example.com
+  192.168.1.0/24
+  testsite.org
+  162.159.129.0-162.159.129.255
   ```
 
-These formats allow users to customize their scans according to the types of targets they need to investigate.
+These formats allow users to customize their scans according to the types of targets they need to scan.
 
 ---
 
 For any questions or support, feel free to reach out via Telegram: @pirozas.
 
 ---
+
