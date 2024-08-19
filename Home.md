@@ -2,133 +2,113 @@
 
 **Hostdigger** is a universal and powerful tool for scanning and discovering network hosts across the globe. Whether you are looking to find bughosts for free internet access, bypass ISP firewalls, or perform security assessments, Hostdigger offers a comprehensive set of features and flexible input options to cater to your needs.
 
+## Key Features
 
-
-### Key Features
-
-#### **Ping Scan**
+### Ping Scan
 - **Purpose**: Assess the availability and responsiveness of hosts by sending ICMP echo requests.
 - **Usage**: Quickly determine if a host is reachable or down, useful for network diagnostics.
-  
-  **Examples**:
+- **Examples**:
   - **File Input**: 
-    ```sh
+    ```bash
     hostdigger ping -f targets.txt
     ```
-    - *Description*: Pings all hosts listed in `targets.txt` to check their status.
-  
+    Description: Pings all hosts listed in `targets.txt` to check their status.
   - **CIDR Input**:
-    ```sh
+    ```bash
     hostdigger ping -c 192.168.1.0/24
     ```
-    - *Description*: Pings all IP addresses within the CIDR range `192.168.1.0/24` to check their status.
+    Description: Pings all IP addresses within the CIDR range `192.168.1.0/24` to check their status.
 
-#### **TLS Scan**
+### TLS Scan
 - **Purpose**: Identify and verify TLS/SSL certificates on designated ports to ensure secure communication.
 - **Usage**: Assess the validity, configuration, and details of TLS certificates on web servers.
-  
-  **Examples**:
+- **Examples**:
   - **File Input**: 
-    ```sh
+    ```bash
     hostdigger tls -f domains.txt -p 443
     ```
-    - *Description*: Scans all domains listed in `domains.txt` on port 443 for TLS certificates and their details.
-  
+    Description: Scans all domains listed in `domains.txt` on port 443 for TLS certificates and their details.
   - **CIDR Input**:
-    ```sh
+    ```bash
     hostdigger tls -c 192.168.1.0/24 -p 443
     ```
-    - *Description*: Scans all IP addresses within the CIDR range `192.168.1.0/24` on port 443 for TLS certificates.
+    Description: Scans all IP addresses within the CIDR range `192.168.1.0/24` on port 443 for TLS certificates.
 
-#### **SNI Scan**
+### SNI Scan
 - **Purpose**: Extract Server Name Indication (SNI) from TLS handshakes to reveal hostnames associated with IP addresses.
 - **Usage**: Useful for identifying virtual hosts on a server and understanding the hosted services.
-  
-  **Note**: For SNI scans, domains must be used rather than CIDRs or IP ranges.
-
-  **Examples**:
+- **Note**: For SNI scans, domains must be used rather than CIDRs or IP ranges.
+- **Examples**:
   - **File Input**:
-    ```sh
+    ```bash
     hostdigger sni -f domains.txt
     ```
-    - *Description*: Extracts SNI information from all domains listed in `domains.txt`, showing the hostnames served by those domains.
+    Description: Extracts SNI information from all domains listed in `domains.txt`, showing the hostnames served by those domains.
 
-#### **SSH Scan**
+### SSH Scan
 - **Purpose**: Test SSH services to evaluate their responses and behavior using customizable payloads. This feature is particularly useful for identifying vulnerabilities or configurations in SSH servers.
 - **Usage**: Conduct SSH scans with the option to specify a custom payload. If no payload is provided, an inbuilt default payload is used. Supports input files or CIDR ranges for specifying the targets.
-  
-  **Options**:
+- **Options**:
   - `--server` or `-s`: Define the SSH server (domain or IP address) to use for sending SSH requests.
   - `--payload` or `-d`: Specify a custom payload to be used in the SSH scan. If omitted, the inbuilt default payload is used.
   - `--file` or `-f`: Specify a file containing a list of targets (domains, IPs, or CIDRs) to scan.
   - `--cidr` or `-c`: Directly provide CIDR blocks for scanning.
-
-  **Examples**:
+- **Examples**:
   - **With Custom Payload**:
-    - **File Input**:
-      ```sh
+    - **File Input**: 
+      ```bash
       hostdigger ssh -f targets.txt -s ssh.example.com -d "custom_payload"
       ```
-      - *Description*: Tests SSH services on hosts listed in `targets.txt` using `ssh.example.com` as the server for sending requests, with the provided `custom_payload`.
-    
+      Description: Tests SSH services on hosts listed in `targets.txt` using `ssh.example.com` as the server for sending requests, with the provided custom payload.
     - **CIDR Input**:
-      ```sh
+      ```bash
       hostdigger ssh -c 192.168.1.0/24 -s ssh.example.com -d "custom_payload"
       ```
-      - *Description*: Scans all IP addresses within the CIDR range `192.168.1.0/24` for SSH services, using `ssh.example.com` as the server and applying the `custom_payload`.
-  
+      Description: Scans all IP addresses within the CIDR range `192.168.1.0/24` for SSH services, using `ssh.example.com` as the server and applying the custom payload.
   - **Without Custom Payload**:
     - **File Input**:
-      ```sh
+      ```bash
       hostdigger ssh -f targets.txt -s ssh.example.com
       ```
-      - *Description*: Tests SSH services on hosts listed in `targets.txt` using `ssh.example.com` as the server, with the inbuilt default payload.
-    
+      Description: Tests SSH services on hosts listed in `targets.txt` using `ssh.example.com` as the server, with the inbuilt default payload.
     - **CIDR Input**:
-      ```sh
+      ```bash
       hostdigger ssh -c 192.168.1.0/24 -s ssh.example.com
       ```
-      - *Description*: Scans all IP addresses within the CIDR range `192.168.1.0/24` for SSH services, using `ssh.example.com` as the server with the inbuilt default payload.
-  
-  **Note**: The payload option is optional. If you don’t add a payload, the inbuilt default payload will be used automatically.
+      Description: Scans all IP addresses within the CIDR range `192.168.1.0/24` for SSH services, using `ssh.example.com` as the server with the inbuilt default payload.
+- **Note**: The payload option is optional. If you don’t add a payload, the inbuilt default payload will be used automatically.
 
-#### **Probe Scan**
+### Probe Scan
 - **Purpose**: Send specific requests to ports to identify services or extract information from servers.
 - **Usage**: Useful for probing various services and gathering information based on predefined probes. This feature does not accept custom payloads but sends standard probes to specified ports.
-  
-  **Options**:
+- **Options**:
   - `--file` or `-f`: Specify a file containing a list of targets to probe.
   - `--port` or `-p`: Define the port to probe.
-
-  **Examples**:
+- **Examples**:
   - **File Input**:
-    ```sh
+    ```bash
     hostdigger probe -f targets.txt -p 80
     ```
-    - *Description*: Sends standard probes to port 80 on all hosts listed in `targets.txt` to identify active services.
-  
+    Description: Sends standard probes to port 80 on all hosts listed in `targets.txt` to identify active services.
   - **CIDR Input**:
-    ```sh
+    ```bash
     hostdigger probe -c 192.168.1.0/24 -p 80
     ```
-    - *Description*: Sends standard probes to port 80 on all IP addresses within the CIDR range `192.168.1.0/24` to identify active services.
+    Description: Sends standard probes to port 80 on all IP addresses within the CIDR range `192.168.1.0/24` to identify active services.
 
-#### **Sweep Scan**
+### Sweep Scan
 - **Purpose**: Perform a series of HTTP/HTTPS requests to detect services behind CDNs and proxies.
 - **Usage**: Discover services obscured by CDNs, proxies, or load balancers.
-  
-  **Options**:
+- **Options**:
   - `--file` or `-f`: Specify a file containing a list of targets to sweep.
-
-  **Examples**:
+- **Examples**:
   - **File Input**:
-    ```sh
+    ```bash
     hostdigger sweep -f domains.txt
     ```
-    - *Description*: Sends a series of HTTP/HTTPS requests to all domains listed in `domains.txt` to identify services that may be hidden behind CDNs or proxies.
+    Description: Sends a series of HTTP/HTTPS requests to all domains listed in `domains.txt` to identify services that may be hidden behind CDNs or proxies.
 
-### Input File Formats
-
+## Input File Formats
 Hostdigger supports various input file formats, including lists of domains, CIDR blocks, or a combination of both. Below are examples of acceptable formats:
 
 - **Domains Only**:
@@ -150,12 +130,19 @@ Hostdigger supports various input file formats, including lists of domains, CIDR
   testsite.org
   162.159.129.0-162.159.129.255
   ```
+These formats allow users to customize their scans according to the types of targets they need to investigate.
 
-These formats allow users to customize their scans according to the types of targets they need to scan.
+## Command-Line Options
+
+- **`-f` or `--file`**: Specifies the input file containing a list of targets. The targets can be domains, IP addresses, CIDR ranges, or a mix of these formats.
+- **`-c` or `--cidr`**: Directly specifies a CIDR range or an IP range in the format `startIP-endIP` for scanning.
+- **`-p` or `--port`**: Specifies the port on which the scan should be performed. Applicable in TLS, Probe, and Sweep scans.
+- **`-s` or `--server`**: Specifies the SSH server (domain or IP address) to be used for sending SSH requests. 
+- **`-d` or `--payload`**: Specifies a custom payload for the SSH scan. If omitted, the inbuilt default payload will be used.
 
 ---
 
-For any questions or support, feel free to reach out via Telegram: [pirozas](https://t.me/pirozas)
+For any questions or support,reach out via Telegram: [pirozas](https://t.me/pirozas).
 
 ---
 
